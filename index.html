@@ -2,253 +2,357 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanketh V | Personal Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanketh V | Portfolio</title>
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-html {
-  scroll-behavior: smooth;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #ffffff;
+            line-height: 1.6;
+        }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
-  line-height: 1.7;
-}
+        header {
+            background: #111c32;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-header {
-  background: #111c32;
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-}
+        header h2 {
+            color: #38bdf8;
+        }
 
-header h2 {
-  color: #38bdf8;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-}
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-nav a:hover {
-  color: #38bdf8;
-}
+        section {
+            padding: 75px 10%;
+        }
 
-section {
-  padding: 65px 10%;
-}
+        .home {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
 
-.hero {
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 50px;
-  flex-wrap: wrap;
-}
+        .home-text {
+            flex: 1;
+            min-width: 260px;
+        }
 
-.hero img {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  border: 4px solid #38bdf8;
-  box-shadow: 0 0 25px #0284c7;
-}
+        .home-text h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
 
-h1 {
-  font-size: 40px;
-}
+        .home-text h1 span {
+            color: #38bdf8;
+        }
 
-h2 {
-  color: #38bdf8;
-  margin-bottom: 20px;
-}
+        .home-text h3 {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
 
-p {
-  color: #cbd5e1;
-}
+        .home-text p {
+            color: #cbd5e1;
+            max-width: 550px;
+        }
 
-.card {
-  background: #1e293b;
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 12px;
-  border: 1px solid #334155;
-}
+        .profile-image {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #38bdf8;
+            box-shadow: 0 0 25px #38bdf855;
+        }
 
-.skills {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #38bdf8;
+            color: #0b1120;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
 
-.skills span {
-  background: #1e293b;
-  padding: 10px 18px;
-  border-radius: 8px;
-  color: #38bdf8;
-  border: 1px solid #334155;
-}
+        .btn:hover {
+            background: #ffffff;
+        }
 
-a {
-  color: #38bdf8;
-}
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #38bdf8;
+            margin-bottom: 35px;
+        }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #111c32;
-}
+        .content-box {
+            background: #111c32;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #26364f;
+            max-width: 900px;
+            margin: auto;
+        }
 
-@media(max-width: 600px) {
-  h1 {
-    font-size: 30px;
-  }
+        .content-box p {
+            color: #cbd5e1;
+        }
 
-  header {
-    gap: 15px;
-  }
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-  nav a {
-    margin: 5px;
-  }
+        .skill {
+            background: #111c32;
+            border: 1px solid #38bdf8;
+            color: #ffffff;
+            padding: 15px 28px;
+            border-radius: 8px;
+        }
 
-  section {
-    padding: 45px 7%;
-  }
-}
-</style>
+        .project-card {
+            background: #111c32;
+            border: 1px solid #26364f;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .project-card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+
+        .contact a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111c32;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .home {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .home-text h1 {
+                font-size: 36px;
+            }
+
+            .profile-image {
+                width: 210px;
+                height: 210px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-  <h2>Sanketh V</h2>
+    <header>
+        <h2>Sanketh V</h2>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-<section class="hero" id="home">
+    <!-- HOME SECTION -->
+    <section class="home" id="home">
 
-  <div>
-    <h1>Hello, I'm Sanketh V</h1>
-    <h2>Aspiring Software Developer</h2>
-    <p>Computer Science Student | Technology Enthusiast</p>
-  </div>
+        <div class="home-text">
+            <h3>Hello, I'm</h3>
+            <h1><span>Sanketh V</span></h1>
+            <h3>Computer Science Student</h3>
 
-  <img src="profile.png" alt="Sanketh V">
+            <p>
+                Welcome to my personal portfolio.
+                I am interested in programming, technology,
+                web development, and learning new skills.
+                I enjoy exploring new technologies and
+                developing creative projects.
+            </p>
 
-</section>
+            <a href="#about" class="btn">Explore My Portfolio</a>
+        </div>
 
-<section id="about">
+        <div>
+            <img
+                src="Professional%20Corporate%20Headshot%20(1).png"
+                alt="Sanketh V Profile Photo"
+                class="profile-image"
+            >
+        </div>
 
-  <h2>About Me</h2>
+    </section>
 
-  <div class="card">
-    <p>
-      Hi, I'm Sanketh V. I'm a Computer Science student.
-      I am interested in learning new technologies,
-      programming, and developing my skills.
-      I enjoy exploring new things and working on projects.
-    </p>
-  </div>
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
 
-</section>
+        <div class="content-box">
+            <p>
+                Hi, I'm Sanketh V. I'm a Computer Science student.
+                I am interested in learning new technologies,
+                programming, and developing my skills.
+                I enjoy exploring new things and working on projects.
+                My goal is to become a skilled software developer
+                and build useful applications.
+            </p>
+        </div>
+    </section>
 
-<section id="education">
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+        <h2 class="section-title">Education</h2>
 
-  <h2>Education</h2>
+        <div class="content-box">
+            <h3>Computer Science</h3>
+            <p>College: Add your college name</p>
+            <p>Course: Computer Science</p>
+            <p>Interested in programming and software development.</p>
+        </div>
+    </section>
 
-  <div class="card">
-    <h3>Computer Science</h3>
-    <p>College: Add your college name</p>
-  </div>
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">My Skills</h2>
 
-</section>
+        <div class="skills-container">
+            <div class="skill">C Programming</div>
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+        </div>
+    </section>
 
-<section id="skills">
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">My Projects</h2>
 
-  <h2>My Technical Skills</h2>
+        <div class="project-card">
+            <h3>Online Ticket Booking System</h3>
 
-  <div class="skills">
-    <span>C Programming</span>
-    <span>Python</span>
-    <span>Java</span>
-    <span>MySQL</span>
-    <span>HTML</span>
-    <span>CSS</span>
-  </div>
+            <p>
+                The Online Ticket Booking System is a project
+                designed to provide users with a centralized
+                platform for discovering events and booking tickets.
 
-</section>
+                It aims to make the ticket booking process
+                simple, convenient, and user-friendly.
+            </p>
 
-<section id="projects">
+            <p><strong>Project Area:</strong> Web Development</p>
+        </div>
+    </section>
 
-  <h2>My Projects</h2>
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Me</h2>
 
-  <div class="card">
-    <h3>Online Ticket Booking System</h3>
+        <div class="content-box">
+            <p><strong>Name:</strong> Sanketh V</p>
 
-    <p>
-      A platform designed to help users discover events
-      and book tickets easily.
-    </p>
-  </div>
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/sanketh-46" target="_blank">
+                    Visit My GitHub
+                </a>
+            </p>
 
-</section>
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="YOUR_LINKEDIN_URL" target="_blank">
+                    Visit My LinkedIn
+                </a>
+            </p>
 
-<section id="contact">
+            <p><strong>Email:</strong> Add your email address</p>
+        </div>
+    </section>
 
-  <h2>Contact Me</h2>
-
-  <div class="card">
-
-    <p>
-      GitHub:
-      <a href="https://github.com/sanketh-46">
-        My GitHub Profile
-      </a>
-    </p>
-
-    <p>
-      LinkedIn:
-      <a href="YOUR_LINKEDIN_URL">
-        My LinkedIn Profile
-      </a>
-    </p>
-
-    <p>Email: Add your email address</p>
-
-  </div>
-
-</section>
-
-<footer>
-  <p>© 2026 Sanketh V. All Rights Reserved.</p>
-</footer>
+    <footer>
+        <p>© 2026 Sanketh V | Personal Portfolio</p>
+    </footer>
 
 </body>
 </html>
-
-
